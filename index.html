@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE LAST WHISPER | Investigation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 1. LOGIN PAGE -->
+<section id="login" class="screen visible">
+    <div class="login-container">
+        <p class="login-subtitle">THE INVESTIGATION BEGINS</p>
+        <h1 class="login-title">THE LAST<br>WHISPER</h1>
+        <p class="login-description">
+            Welcome back, Detective. The truth is waiting to be uncovered.
+        </p>
+
+        <form id="loginForm" novalidate>
+            <label for="username">DETECTIVE NAME</label>
+            <input type="text" id="username" placeholder="Enter your detective name" required>
+
+            <label for="password">PASSWORD</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+
+            <button type="submit" class="login-btn">ENTER THE MANOR</button>
+            <p id="loginMessage"></p>
+        </form>
+
+        <p class="login-footer">SOME SECRETS SHOULD NEVER BE DISCOVERED.</p>
+    </div>
+</section>
+
+<!-- 2. MANOR PAGE -->
+<section id="manor" class="screen hidden">
+    <img class="manor-bg" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85" alt="Haunted Victorian Manor">
+    <div class="manor-overlay"></div>
+
+    <div class="manor-content">
+        <p class="subtitle">WELCOME TO BLACKWOOD MANOR</p>
+        <h1 class="manor-heading">
+            <span>THE LAST</span>
+            <span>WHISPER</span>
+        </h1>
+        <p class="quote" id="manorWelcomeQuote">
+            "Every Secret Has a Voice. Every Voice Has a Price."
+        </p>
+        <button type="button" class="main-btn" id="startBtn">START INVESTIGATION</button>
+    </div>
+
+    <p class="instruction">MOVE MOUSE OR TOUCH IN THE EVIDENCE ROOM TO USE FLASHLIGHT</p>
+</section>
+
+<!-- 3. INVESTIGATION ROOM (3 LEVELS) -->
+<section id="investigation" class="screen hidden">
+    <img class="evidence-bg" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2000&q=85" alt="Dark investigation desk">
+    <div class="room-darkness" id="roomDarkness"></div>
+    <div class="flashlight" id="flashlight"></div>
+
+    <header class="hud">
+        <div class="case-name" id="caseBadge">CASE #049 • LEVEL 1: MANOR HALL</div>
+        <div class="hud-actions">
+            <button type="button" class="hud-btn" id="sfxBtn">🔊 SFX: ON</button>
+            <button type="button" class="hud-btn" id="lightBtn">🔦 LIGHT: ON</button>
+            <button type="button" class="hud-btn" id="nextBtn">NEXT CLUE →</button>
+            <button type="button" class="hud-btn" id="solveBtn" disabled>SOLVE MYSTERY</button>
+            <button type="button" class="hud-btn back-btn" id="backBtn">← BACK TO MANOR</button>
+        </div>
+    </header>
+
+    <main class="investigation-content">
+        <section class="scene">
+            <h2 class="scene-title">THE EVIDENCE ROOM</h2>
+            <div class="evidence-frame">
+                <img id="evidenceImage" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85" alt="Evidence photo">
+                <div class="evidence-caption" id="evidenceCaption">EVIDENCE 001 — THE UNKNOWN LETTER</div>
+            </div>
+        </section>
+
+        <aside class="notebook">
+            <p class="notebook-label">DETECTIVE'S PRIVATE JOURNAL</p>
+            <span class="clue-number" id="clueNumber">CLUE 01 / 03</span>
+            <h2 id="clueTitle">The Unknown Letter</h2>
+            <p class="clue-text" id="clueText">An old letter was discovered inside the manor's locked study.
+
+The paper is damaged, but one sentence remains clearly visible:
+
+"I know what happened that night."
+
+The letter has no signature.</p>
+
+            <div class="notebook-divider"></div>
+            <p class="detective-note" id="detectiveNote">
+                <strong>Detective's observation:</strong> Someone wanted this message to be found. But who left it behind?
+            </p>
+            <p id="clueStatus"></p>
+        </aside>
+
+        <!-- PICK & COLLECT EVIDENCE PANEL -->
+        <section class="pick-items-panel hidden" id="pickItemsPanel">
+            <div class="pick-header">
+                <p class="notebook-label">PICK &amp; COLLECT EVIDENCE</p>
+                <span class="clue-number" id="pickedCountBadge">COLLECTED: 0 / 3</span>
+            </div>
+            <p class="pick-subtext">
+                Click items to pick &amp; collect evidence. Collect at least 3 items to unlock SOLVE MYSTERY:
+            </p>
+            <div class="items-grid" id="itemsGrid"></div>
+            <div class="collected-tray">
+                <p class="notebook-label" style="margin-bottom: 8px;">COLLECTED BAG</p>
+                <p class="clue-text" id="collectedListText">No evidence collected yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 4. MYSTERY CHOICE & TWIST BOX -->
+    <div class="mystery-box hidden" id="mysteryBox">
+        <div class="mystery-card">
+            <p class="notebook-label">FINAL DEDUCTION</p>
+            <h2>WHO LEFT THE WHISPER?</h2>
+            <p class="clue-text">Select one suspect to solve the case:</p>
+
+            <div class="choices"></div>
+
+            <div class="twist-result hidden" id="twistResult">
+                <h3 id="twistTitle"></h3>
+                <p class="clue-text" id="twistText"></p>
+            </div>
+
+            <div class="box-footer">
+                <button type="button" class="hud-btn back-btn" id="closeBoxBtn">CLOSE</button>
+                <button type="button" class="hud-btn hidden" id="nextLevelBtn">NEXT LEVEL →</button>
+                <button type="button" class="hud-btn hidden" id="restartBtn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
